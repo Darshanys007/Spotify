@@ -14,47 +14,54 @@ function formatTimeFull(totalSeconds) {
 
 
 
+// Updated fetch URL to use relative paths for better compatibility
 async function getSongs(folder) {
     currfolder = folder;
-    let a = await fetch(`http://127.0.0.1:3000/${folder}/`)
-    let response = await a.text();
-    // console.log(response)
-    let div = document.createElement("div")
-    div.innerHTML = response
-    let as = div.getElementsByTagName("a")
-    songs = []
-    for (let index = 0; index < as.length; index++) {
-        const element = as[index];
-        if (element.href.endsWith(".mp3")) {
-            songs.push(element.href.split(`/${folder}/`)[1]);
+    try {
+        let response = await fetch(`${folder}/`); // Use relative path
+        if (!response.ok) {
+            throw new Error(`Failed to fetch songs from folder: ${folder} (Status: ${response.status})`);
+        }
+        let text = await response.text();
+        let div = document.createElement("div");
+        div.innerHTML = text;
+        let as = div.getElementsByTagName("a");
+        songs = [];
+        for (let index = 0; index < as.length; index++) {
+            const element = as[index];
+            if (element.href.endsWith(".mp3")) {
+                songs.push(element.href.split(`/${folder}/`)[1]);
+            }
         }
 
-    }
+        // Show all the songs in the playlist
+        let songUL = document.querySelector(".songsList ul");
+        songUL.innerHTML = "";
+        for (const song of songs) {
+            songUL.innerHTML += `<li>
+                <img class="invert" src="images/music.svg" alt="">
+                <div class="info">
+                    <div>${decodeURIComponent(song.replaceAll(".mp3", "").replaceAll("%20", " "))}</div>
+                    <div>Artist</div>
+                </div>
+                <div class="playnow">
+                    <span>Play Now</span>
+                    <img class="invert" src="images/play.svg" alt="">
+                </div>
+            </li>`;
+        }
 
-    //Show all the songs in the playlist
-    let songUL = document.querySelector(".songsList").getElementsByTagName("ul")[0]
-    songUL.innerHTML = ""
-    for (const song of songs) {
-        songUL.innerHTML = songUL.innerHTML + `<li>
-                            <img class="invert" src="images/music.svg" alt="">
-                            <div class="info">
-                                <div>${song.replaceAll(".mp3", "").replaceAll("%20", " ").replaceAll("http://127.0.0.1:3000/songs/", "").replaceAll("%EF%BD%9C EKKA %EF%BD%9C", "").replaceAll("%EF%BD%9C", "")}</div>
-                                <div>"darshan"</div>
-                            </div>
-                            <div class="playnow">
-                                <span>Play Now</span>
-                                <img class="invert" src="images/play.svg" alt="">
-                            </div>
-                        </li>`
+        // Attach an event listener to each song
+        Array.from(songUL.getElementsByTagName("li")).forEach(e => {
+            e.addEventListener("click", () => {
+                playMusic(e.querySelector(".info div").innerText.trim() + ".mp3");
+            });
+        });
+    } catch (error) {
+        console.error(`Error fetching songs: ${error.message}`);
+        alert("Unable to load songs. Please ensure the server is running and accessible.");
     }
-
-    //Attach an event listener to each song
-    Array.from(document.querySelector(".songsList").getElementsByTagName("li")).forEach(e => {
-        e.addEventListener("click", element => {
-            playMusic(e.querySelector(".info").firstElementChild.innerHTML.trim() + ".mp3")
-        })
-    })
-    return songs
+    return songs;
 }
 
 const playMusic = (track, pause = false) => {
@@ -83,10 +90,22 @@ async function displayAlbum() {
 //Load the playlist whenever card is clicked
 Array.from(document.getElementsByClassName("card")).forEach(e => {
     e.addEventListener("click", async item => {
-        songs = await getSongs(`songs/${item.currentTarget.dataset.folder}`)
-        //play the first song of the playlist
-        playMusic(songs[0])
-    })
+        try {
+            const folder = `songs/${item.currentTarget.dataset.folder}`;
+            console.log(`Loading songs from folder: ${folder}`);
+            songs = await getSongs(folder);
+
+            if (songs && songs.length > 0) {
+                // Play the first song of the playlist
+                playMusic(songs[0]);
+            } else {
+                console.warn("No songs found in the selected folder.");
+                alert("No songs available in this playlist.");
+            }
+        } catch (error) {
+            console.error(`Error loading songs: ${error.message}`);
+        }
+    });
 })
 
 async function main() {
