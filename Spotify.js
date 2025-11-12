@@ -12,8 +12,6 @@ function formatTimeFull(totalSeconds) {
     return `${pad(minutes)}:${pad(seconds)}`;
 }
 
-
-
 // Updated fetch URL to use relative paths for better compatibility
 async function getSongs(folder) {
     currfolder = folder;
