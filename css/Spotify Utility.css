@@ -1,0 +1,73 @@
+/* .border {
+    border: 2px solid red;
+    margin: 3px;
+} */
+
+.flex {
+    display: flex;
+
+}
+
+.justify-content {
+    justify-content: center;
+}
+
+.align-items {
+    align-items: center;
+}
+
+.radius {
+    border-radius: 6px;
+    background-color: #111110;
+    margin: 5px;
+}
+.font{
+    font-family: system-ui;
+}
+
+.p-1 {
+    padding: 10px;
+}
+
+.p-2 {
+    padding: 8px;
+}
+
+.m-1 {
+    margin: 10px;
+}
+
+.invert {
+    filter: invert(1);
+}
+
+.righttoleft {
+    transform: rotate(0.50turn);
+}
+
+/* Scrollbar styles for WebKit browsers */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 12px;
+    margin: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1f1e1e;
+    /* Dark track */
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #5a5f5c;
+    /* Spotify green or any accent color */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #484d49;
+    /* Slightly lighter green on hover */
+}
+
+.songinfowidth{
+    width: 27vw;
+}

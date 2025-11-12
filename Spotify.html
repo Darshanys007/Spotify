@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player: Music for everyone</title>
+    <link rel="stylesheet" href="css/Spotify.css">
+    <link rel="stylesheet" href="css/Spotify Utility.css">
+</head>
+
+<body>
+    <div class="container flex">
+        <div class="left border">
+            <div class="close">
+                <img class="invert" src="images/close.svg" alt="">
+            </div>
+            <div class="home radius p-1">
+                <div class="logo"><img class="invert" src="images/spotify logo.png" alt=""></div>
+                <ul>
+                    <li class="p-2"><img class="invert" src="images/home.png" alt="home">Home</li>
+                    <li class="p-2"><img class="invert" src="images/search.png" alt="search">Search</li>
+                </ul>
+            </div>
+            <div class="library radius p-1">
+                <li class="p-2"><img class="invert" src="images/library.png" alt="library">Your Library</li>
+                <div class="footer ">
+                    <div><a href="https://www.spotify.com"><span>Legal</span></a></div>
+                    <div><a href="https://www.spotify.com"><span>Privacy Center</span></a></div>
+                    <div><a href="https://www.spotify.com"><span>Privacy Policy</span></a></div>
+                    <div><a href="https://www.spotify.com"><span>Cookies</span></a></div>
+                    <div><a href="https://www.spotify.com"><span>About Ads</span></a></div>
+                </div>
+
+                <div class="songsList">
+                    <ul>
+                        <!-- <li>
+                            <img class="invert" src="images/music.svg" alt="">
+                            <div class="info">
+                                <div>Song Name</div>
+                                <div>Song Artist</div>
+                            </div>
+                            <div class="playnow">
+                                <span>Play Now</span>
+                                <img class="invert" src="images/play.svg" alt="">
+                            </div>
+                        </li> -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="right border radius">
+            <div class="header align-items">
+                <div class="nav">
+                    <div class="hamburgerContainer">
+                        <img class="hamburger invert" src="images/hamburger.png" alt="">
+
+                        <img width="23px" class="left-arrow invert righttoleft" src="images/right arrow.png" alt="">
+                        <img width="23px" class="right-arrow invert" src="images/right arrow.png" alt="">
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="signupbtn font">Sign up</button>
+                    <button class="loginbtn font">Log in</button>
+                </div>
+            </div>
+            <div class="playlist">
+                <h1>Spotify Playlists</h1>
+                <div class="cardContainer">
+                    <div data-folder="latestKannada" class="card">
+                        <div class="play1">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/latest kannada.jpg" alt="">
+                        <h3>Latest Kannada</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="mungaruMalebillu" class="card">
+                        <div class="play1">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/mungaru male.jpg" alt="">
+                        <h3>Mungaru Malebillu</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="nammaKarunaadu" class="card">
+                        <div class="play1">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/namma karunaadu.jpg" alt="">
+                        <h3>Namma Karunaadu</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="sad" class="card">
+                        <div class="play1">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/sad melodies kannada.jpg" alt="">
+                        <h3>Sad Melodies Kannada</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="feelGood" class="card">
+                        <div class="play1">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/feel good kannada.jpg" alt="">
+                        <h3>Feel Good Kannada</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="old" class="card">
+                        <div class="play2">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/old songs.jpg" alt="">
+                        <h3>90's Kannada Hits</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="darshan" class="card">
+                        <div class="play2">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/dboss songs.jpg" alt="">
+                        <h3>D Boss Hits</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="shreyaGoshal" class="card">
+                        <div class="play2">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/shreya goshal.jpg" alt="">
+                        <h3>Shreya Goshal</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="sonuNigam" class="card">
+                        <div class="play2">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/sonu nigam.jpg" alt="">
+                        <h3>Sonu Nigam Hits</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="pushpa" class="card">
+                        <div class="play2">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/pushpa.jpg" alt="">
+                        <h3>Pushpa 2023</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="rajuAnanthswami" class="card">
+                        <div class="play3">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/raju ananthswami.jpg" alt="">
+                        <h3>Raju Ananthswami</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="IWannaBeYours" class="card">
+                        <div class="play3">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/i wanna be yours.jpg" alt="">
+                        <h3>I wanna be yours</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="topSongs" class="card">
+                        <div class="play3">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/top songs 2024.jpg" alt="">
+                        <h3>Top Songs 2024</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="chithra" class="card">
+                        <div class="play3">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/chithra kannada.jpg" alt="">
+                        <h3>Chithra Kannada</h3>
+                        <p>By Spotify</p>
+                    </div>
+                    <div data-folder="eminem" class="card">
+                        <div class="play3">
+                            <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="32" fill="#1DB954" />
+                                <polygon points="25,20 25,44 45,32" fill="#000000" />
+                            </svg>
+                        </div>
+                        <img src="images/eminem.jpg" alt="">
+                        <h3>Eminem Mix</h3>
+                        <p>By Spotify</p>
+                    </div>
+                </div>
+                <div class="playbar">
+                    <div class="seekbar">
+                        <div class="circle">
+
+                        </div>
+                    </div>
+                    <div class="abovebar">
+                        <div class="songinfo">
+
+                        </div>
+                        <div class="songbuttons">
+                            <img width="23px" id="previous" src="images/previous button.png" alt="">
+                            <img width="23px" id="play" src="images/play button.png" alt="">
+                            <img width="23px" id="next" class="righttoleft" src="images/previous button.png" alt="">
+                        </div>
+                        <div class="timevol">
+                            <div class="songtime">
+
+                            </div>
+                            <div class="volume">
+                                <img width="16px" src="images/volume.png" alt="">
+                                <div class="range">
+                                    <input type="range" name="volume">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="Spotify.js"></script>
+</body>
+
+</html>
